@@ -240,14 +240,14 @@ is 2<sup>30</sup>–1; passing a higher value traps.  Each code unit is
 read from memory as if with `i32.load16`, and is therefore decoded
 using little-endian byte order.
 
-#### `string.new` size limits
+#### `string.decode_from_*` size limits
 
 Creating a string is a form of dynamic allocation and can fail.  The
 same implementation running on different machines can have different
 behaviors.  The specification can only say that byte/code-unit sizes
 above a certain limit *must* fail; but for sizes within the limits, the
 allocations *may* fail.  If an allocation fails, the implementation must
-trap.  Fallible `string.new` is a possible future extension.
+trap.  Fallible `string.decode_from_*` is a possible future extension.
 
 ### String literals
 
@@ -340,7 +340,7 @@ written, which will be the same as returned by the corresponding
 `string.measure_utf8`.
 
 The maximum number of bytes that can be encoded at once by
-`string.encode` is 2<sup>31</sup>-1.  If an encoding would require more
+`string.encode_to_utf8` is 2<sup>31</sup>-1.  If an encoding would require more
 bytes, it is as if the codepoints can't be encoded (a trap).
 
 ```
@@ -353,7 +353,7 @@ character) instead.  Return the number of code units written, which will
 be the same as returned by the corresponding `string.measure_wtf8`.
 
 The maximum number of bytes that can be encoded at once by
-`string.encode` is 2<sup>31</sup>-1.  If an encoding would require more
+`string.encode_to_lossy_utf8` is 2<sup>31</sup>-1.  If an encoding would require more
 bytes, it is as if the codepoints can't be encoded (a trap).
 
 ```
@@ -365,7 +365,7 @@ Return the number of code units written, which will be the same as
 returned by the corresponding `string.measure_wtf8`.
 
 The maximum number of bytes that can be encoded at once by
-`string.encode` is 2<sup>31</sup>-1.  If an encoding would require more
+`string.encode_to_wtf8` is 2<sup>31</sup>-1.  If an encoding would require more
 bytes, it is as if the codepoints can't be encoded (a trap).
 
 ```
@@ -380,7 +380,7 @@ Each code unit is written to memory as if stored by `i32.store16`, so
 WTF-16 code units are in little-endian byte order.
 
 The maximum number of bytes that can be encoded at once by
-`string.encode` is 2<sup>31</sup>-1.  If an encoding would require more
+`string.encode_to_wtf16` is 2<sup>31</sup>-1.  If an encoding would require more
 bytes, it is as if the codepoints can't be encoded (a trap).
 
 ### Concatenation
